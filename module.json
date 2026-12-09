@@ -5,15 +5,488 @@
     "solves": "school.api_v1",
     "type": "module",
     "requires": [
-        "database.management"
+        "school.attendance"
     ],
     "exposes": [
-        "Plugins\\SchoolApiV1\\API\\Contracts\\LegacyApiContract"
+        "Plugins\\SchoolApiV1\\API\\Contracts\\SchoolApiV1Contract"
     ],
-    "routes": [],
+    "routes": [
+        {
+            "method": "GET",
+            "path": "/api_login.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\AuthController@apiLogin"
+        },
+        {
+            "method": "POST",
+            "path": "/api_login.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\AuthController@apiLogin"
+        },
+        {
+            "method": "GET",
+            "path": "/api/api.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\DeviceController@dispatch"
+        },
+        {
+            "method": "POST",
+            "path": "/api/api.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\DeviceController@dispatch"
+        },
+        {
+            "method": "GET",
+            "path": "/api/auth/login.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\AuthController@login"
+        },
+        {
+            "method": "POST",
+            "path": "/api/auth/login.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\AuthController@login"
+        },
+        {
+            "method": "GET",
+            "path": "/api/auth/logout.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\AuthController@logout"
+        },
+        {
+            "method": "POST",
+            "path": "/api/auth/logout.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\AuthController@logout"
+        },
+        {
+            "method": "GET",
+            "path": "/api/auth/refresh.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\AuthController@refresh"
+        },
+        {
+            "method": "POST",
+            "path": "/api/auth/refresh.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\AuthController@refresh"
+        },
+        {
+            "method": "GET",
+            "path": "/api/admin/dashboard.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\AdminController@dashboard"
+        },
+        {
+            "method": "POST",
+            "path": "/api/admin/dashboard.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\AdminController@dashboard"
+        },
+        {
+            "method": "GET",
+            "path": "/api/admin/device.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\AdminController@device"
+        },
+        {
+            "method": "POST",
+            "path": "/api/admin/device.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\AdminController@device"
+        },
+        {
+            "method": "GET",
+            "path": "/api/admin/events.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\AdminController@events"
+        },
+        {
+            "method": "POST",
+            "path": "/api/admin/events.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\AdminController@events"
+        },
+        {
+            "method": "GET",
+            "path": "/api/admin/notifications.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\AdminController@notifications"
+        },
+        {
+            "method": "POST",
+            "path": "/api/admin/notifications.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\AdminController@notifications"
+        },
+        {
+            "method": "GET",
+            "path": "/api/admin/prefs.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\AdminController@prefs"
+        },
+        {
+            "method": "POST",
+            "path": "/api/admin/prefs.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\AdminController@prefs"
+        },
+        {
+            "method": "GET",
+            "path": "/api/admin/presence_week.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\AdminController@presenceWeek"
+        },
+        {
+            "method": "POST",
+            "path": "/api/admin/presence_week.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\AdminController@presenceWeek"
+        },
+        {
+            "method": "GET",
+            "path": "/api/bus_scan.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@busScan"
+        },
+        {
+            "method": "POST",
+            "path": "/api/bus_scan.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@busScan"
+        },
+        {
+            "method": "GET",
+            "path": "/api/getClasses.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\SessionController@classesSession"
+        },
+        {
+            "method": "POST",
+            "path": "/api/getClasses.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\SessionController@classesSession"
+        },
+        {
+            "method": "GET",
+            "path": "/api/get_archives_data.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\SessionController@archives"
+        },
+        {
+            "method": "POST",
+            "path": "/api/get_archives_data.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\SessionController@archives"
+        },
+        {
+            "method": "GET",
+            "path": "/api/get_classes.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\DeviceController@classesOpen"
+        },
+        {
+            "method": "POST",
+            "path": "/api/get_classes.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\DeviceController@classesOpen"
+        },
+        {
+            "method": "GET",
+            "path": "/api/get_staff.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\SessionController@staffList"
+        },
+        {
+            "method": "POST",
+            "path": "/api/get_staff.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\SessionController@staffList"
+        },
+        {
+            "method": "GET",
+            "path": "/api/get_staff_details.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\SessionController@staffDetails"
+        },
+        {
+            "method": "POST",
+            "path": "/api/get_staff_details.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\SessionController@staffDetails"
+        },
+        {
+            "method": "GET",
+            "path": "/api/get_student_reintegration_data.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\SessionController@reintegration"
+        },
+        {
+            "method": "POST",
+            "path": "/api/get_student_reintegration_data.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\SessionController@reintegration"
+        },
+        {
+            "method": "GET",
+            "path": "/api/get_students.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\DeviceController@scanLog"
+        },
+        {
+            "method": "POST",
+            "path": "/api/get_students.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\DeviceController@scanLog"
+        },
+        {
+            "method": "GET",
+            "path": "/api/get_teachers.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\SessionController@staffList"
+        },
+        {
+            "method": "POST",
+            "path": "/api/get_teachers.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\SessionController@staffList"
+        },
+        {
+            "method": "GET",
+            "path": "/api/notifications/list.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\ParentController@list"
+        },
+        {
+            "method": "POST",
+            "path": "/api/notifications/list.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\ParentController@list"
+        },
+        {
+            "method": "GET",
+            "path": "/api/notifications/register.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\ParentController@register"
+        },
+        {
+            "method": "POST",
+            "path": "/api/notifications/register.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\ParentController@register"
+        },
+        {
+            "method": "GET",
+            "path": "/api/notifications/seen.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\ParentController@seen"
+        },
+        {
+            "method": "POST",
+            "path": "/api/notifications/seen.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\ParentController@seen"
+        },
+        {
+            "method": "GET",
+            "path": "/api/otherPayment.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\SessionController@otherPayment"
+        },
+        {
+            "method": "POST",
+            "path": "/api/otherPayment.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\SessionController@otherPayment"
+        },
+        {
+            "method": "GET",
+            "path": "/api/presence/me.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\ParentController@presence"
+        },
+        {
+            "method": "POST",
+            "path": "/api/presence/me.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\ParentController@presence"
+        },
+        {
+            "method": "GET",
+            "path": "/api/reset_staff_password.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\SessionController@resetStaffPassword"
+        },
+        {
+            "method": "POST",
+            "path": "/api/reset_staff_password.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\SessionController@resetStaffPassword"
+        },
+        {
+            "method": "GET",
+            "path": "/api/save_arrival.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\DeviceController@saveArrival"
+        },
+        {
+            "method": "POST",
+            "path": "/api/save_arrival.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\DeviceController@saveArrival"
+        },
+        {
+            "method": "GET",
+            "path": "/api/save_attendance.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\DeviceController@saveAttendance"
+        },
+        {
+            "method": "POST",
+            "path": "/api/save_attendance.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\DeviceController@saveAttendance"
+        },
+        {
+            "method": "GET",
+            "path": "/api/save_fingerprint.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\DeviceController@saveFingerprint"
+        },
+        {
+            "method": "POST",
+            "path": "/api/save_fingerprint.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\DeviceController@saveFingerprint"
+        },
+        {
+            "method": "GET",
+            "path": "/api/save_user.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\DeviceController@saveUser"
+        },
+        {
+            "method": "POST",
+            "path": "/api/save_user.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\DeviceController@saveUser"
+        },
+        {
+            "method": "GET",
+            "path": "/api/school_privacy.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\SessionController@schoolPrivacy"
+        },
+        {
+            "method": "POST",
+            "path": "/api/school_privacy.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\SessionController@schoolPrivacy"
+        },
+        {
+            "method": "GET",
+            "path": "/api/stock_signature_confirm.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\DeviceController@stockConfirm"
+        },
+        {
+            "method": "POST",
+            "path": "/api/stock_signature_confirm.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\DeviceController@stockConfirm"
+        },
+        {
+            "method": "GET",
+            "path": "/api/stock_signature_pending.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\DeviceController@stockPending"
+        },
+        {
+            "method": "POST",
+            "path": "/api/stock_signature_pending.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\DeviceController@stockPending"
+        },
+        {
+            "method": "GET",
+            "path": "/api/student/attendance.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@attendance"
+        },
+        {
+            "method": "POST",
+            "path": "/api/student/attendance.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@attendance"
+        },
+        {
+            "method": "GET",
+            "path": "/api/student/bulletins.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@bulletins"
+        },
+        {
+            "method": "POST",
+            "path": "/api/student/bulletins.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@bulletins"
+        },
+        {
+            "method": "GET",
+            "path": "/api/student/chat_contacts.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@chatContacts"
+        },
+        {
+            "method": "POST",
+            "path": "/api/student/chat_contacts.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@chatContacts"
+        },
+        {
+            "method": "GET",
+            "path": "/api/student/chat_notify.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@chatNotify"
+        },
+        {
+            "method": "POST",
+            "path": "/api/student/chat_notify.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@chatNotify"
+        },
+        {
+            "method": "GET",
+            "path": "/api/student/children.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@children"
+        },
+        {
+            "method": "POST",
+            "path": "/api/student/children.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@children"
+        },
+        {
+            "method": "GET",
+            "path": "/api/student/delay_request.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@requestDelay"
+        },
+        {
+            "method": "POST",
+            "path": "/api/student/delay_request.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@requestDelay"
+        },
+        {
+            "method": "GET",
+            "path": "/api/student/delays.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@delays"
+        },
+        {
+            "method": "POST",
+            "path": "/api/student/delays.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@delays"
+        },
+        {
+            "method": "GET",
+            "path": "/api/student/feed.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@feedSlice"
+        },
+        {
+            "method": "POST",
+            "path": "/api/student/feed.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@feedSlice"
+        },
+        {
+            "method": "GET",
+            "path": "/api/student/performance.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@performance"
+        },
+        {
+            "method": "POST",
+            "path": "/api/student/performance.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@performance"
+        },
+        {
+            "method": "GET",
+            "path": "/api/student/profile.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@profile"
+        },
+        {
+            "method": "POST",
+            "path": "/api/student/profile.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@profile"
+        },
+        {
+            "method": "GET",
+            "path": "/api/student/receipts.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@receipts"
+        },
+        {
+            "method": "POST",
+            "path": "/api/student/receipts.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\StudentController@receipts"
+        },
+        {
+            "method": "GET",
+            "path": "/api/update_sync_status.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\DeviceController@updateSyncStatus"
+        },
+        {
+            "method": "POST",
+            "path": "/api/update_sync_status.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\DeviceController@updateSyncStatus"
+        },
+        {
+            "method": "GET",
+            "path": "/api/verify_admin_pin.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\SessionController@verifyAdminPin"
+        },
+        {
+            "method": "POST",
+            "path": "/api/verify_admin_pin.php",
+            "handler": "Plugins\\SchoolApiV1\\Infrastructure\\Http\\Controllers\\SessionController@verifyAdminPin"
+        }
+    ],
     "emits": [],
     "listens": [],
     "files": [],
-    "documentation": "FROZEN adapter for the 53 legacy /api/** endpoints consumed by the React Native app and the ElimuGateway desktop client.",
-    "config": []
+    "documentation": "FROZEN adapter for the legacy Elimu /api/** surface (46 routed entry points) consumed by the React Native app and the ElimuGateway desktop client. The wire format is the specification. See docs/PORT.md.",
+    "config": [
+        {
+            "key": "SCHOOL_API_V1_JWT_SECRET",
+            "type": "string",
+            "required": true
+        },
+        {
+            "key": "SCHOOL_API_V1_OPEN_ENDPOINTS",
+            "type": "string",
+            "required": false,
+            "default": "allow"
+        }
+    ]
 }
